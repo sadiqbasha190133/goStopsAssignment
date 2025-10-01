@@ -131,7 +131,6 @@ export default function RoomCard() {
   ]
 
   const [isOpen, setIsOpen] = useState(false);
-  const [startIndex, setStartIndex] = useState(0);
   const [allHotelsData, setAllHotelsData] = useState(hotelsData);
 
   const updatePerksStatus = (key) => {
@@ -152,8 +151,6 @@ export default function RoomCard() {
 
     const remainingPerksCount = item?.information?.length - initialPerkCount;
 
-
-
     return (
       <div className="max-w-4xl mb-8" key={item.key}>
 
@@ -170,9 +167,8 @@ export default function RoomCard() {
                   <img
                     src={src}
                     alt={`Room ${i + 1}`}
-                    className="object-cover h-full w-full cursor-pointer rounded-l-2xl"
+                    className="object-cover h-full w-full cursor-pointer rounded-t-2xl sm:rounded-l-2xl sm:rounded-t-none"
                     onClick={() => {
-                      setStartIndex(i);
                       setIsOpen(true);
                     }}
                   />
@@ -180,8 +176,6 @@ export default function RoomCard() {
               ))}
             </Swiper>
             <span className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
-              {/* Assuming 'images' is available here */}
-              {item.images.length}/8
             </span>
           </div>
 
@@ -234,17 +228,14 @@ export default function RoomCard() {
               )}
             </div>
 
-
-            {/* Bottom Actions */}
-
             <div className="mt-3 space-y-2">
               <div className="flex flex-row justify-end space-x-2">
                 <input
-                  id="breakfast"
+                  id={item.key}
                   type="checkbox"
                   className="w-4 h-4 text-red-500 border-gray-300 rounded focus:ring-red-400"
                 />
-                <label htmlFor="breakfast" className="text-gray-700">
+                <label htmlFor={item.key} className="text-gray-700">
                   Include Breakfast
                 </label>
               </div>
@@ -272,7 +263,7 @@ export default function RoomCard() {
               <button onClick={() => setIsOpen(false)} className="text-lg font-medium cursor-pointer">
                 ✕ Close
               </button>
-              <h2 className="text-center flex-1 text-lg font-semibold">
+              <h2 className="text-center flex-1 font-semibold md:text-2xl lg:text-3xl">
                 Bed in 4 Bed Mixed AC Dormitory Room with Ensuite Bathroom
               </h2>
             </div>
@@ -289,7 +280,6 @@ export default function RoomCard() {
                       src={src}
                       alt={`Room ${i + 1}`}
                       className="object-contain max-h-[400px] w-auto cursor-pointer"
-                      onClick={() => setStartIndex(i)}
                     />
                   </div>
                 </SwiperSlide>
