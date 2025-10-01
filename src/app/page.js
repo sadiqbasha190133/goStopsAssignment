@@ -11,16 +11,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export default function RoomCard() {
-  const images = [
-    "https://static.ipms247.com/uploads/44913_20250317071142_0217849001742195502_896_1.jpg",
-    "https://static.ipms247.com/uploads/44913_20250317071155_0923084001742195515_798_2.jpg",
-    "https://static.ipms247.com/uploads/44913_20250317071216_0436906001742195536_554_4.jpg",
-    "https://static.ipms247.com/uploads/44913_20250317071225_0314127001742195545_20_5.jpg",
-    "https://static.ipms247.com/uploads/44913_20250317071236_0591933001742195556_632_6.jpg",
-    "https://static.ipms247.com/uploads/44913_20250317071243_0687322001742195563_972_10.jpg",
-    "https://static.ipms247.com/uploads/44913_20250707110448_0537221001751886288_805_combo_1.jpeg",
-  ];
-
   const hotelsData = [
     {
       "key": 1,
@@ -58,7 +48,8 @@ export default function RoomCard() {
         "https://static.ipms247.com/uploads/44913_20250317071236_0591933001742195556_632_6.jpg",
         "https://static.ipms247.com/uploads/44913_20250317071243_0687322001742195563_972_10.jpg",
         "https://static.ipms247.com/uploads/44913_20250707110448_0537221001751886288_805_combo_1.jpeg"
-      ]
+      ],
+      "showPerks": false
     },
     {
       "key": 2,
@@ -96,7 +87,8 @@ export default function RoomCard() {
         "https://static.ipms247.com/uploads/44913_20250317070839_0956853001742195319_972_6.jpg",
         "https://static.ipms247.com/uploads/44913_20250317070844_0261574001742195324_687_5.jpg",
         "https://static.ipms247.com/uploads/44913_20250707110429_0582086001751886269_485_combo_1.jpeg"
-      ]
+      ],
+      "showPerks": false
     },
     {
       "key": 3,
@@ -133,23 +125,32 @@ export default function RoomCard() {
         "https://static.ipms247.com/uploads/44913_20250317071236_0591933001742195556_632_6.jpg",
         "https://static.ipms247.com/uploads/44913_20250317071243_0687322001742195563_972_10.jpg",
         "https://static.ipms247.com/uploads/44913_20250707110448_0537221001751886288_805_combo_1.jpeg"
-      ]
+      ],
+      "showPerks": false
     }
   ]
 
   const [isOpen, setIsOpen] = useState(false);
   const [startIndex, setStartIndex] = useState(0);
+  const [allHotelsData, setAllHotelsData] = useState(hotelsData);
+
+  const updatePerksStatus = (key) => {
+    setAllHotelsData((prev) =>
+      prev.map((item) => {
+        return item.key === key ? { ...item, showPerks: !item.showPerks } : item
+      }
+      )
+    );
+  }
 
   const hotelComponent = (item) => {
-
-    const [showAllPerks, setShowAllPerks] = useState(false);
     const initialPerkCount = 3;
 
-    const perksToDisplay = showAllPerks
+    const perksToDisplay = item.showPerks
       ? item.information
       : item.information.slice(0, initialPerkCount);
 
-    const remainingPerksCount = item.information.length - initialPerkCount;
+    const remainingPerksCount = item?.information?.length - initialPerkCount;
 
 
 
@@ -200,7 +201,7 @@ export default function RoomCard() {
               <span className="text-xl font-bold text-gray-900 md:text-2xl">₹{item.price}</span>
               <span className="line-through text-gray-400">₹{item.strikePrice}/night</span>
               <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded">
-                'GO10' Applied
+                GO10 Applied
               </span>
             </div>
 
@@ -214,19 +215,19 @@ export default function RoomCard() {
                 </span>
               ))}
 
-              {remainingPerksCount > 0 && !showAllPerks && (
+              {remainingPerksCount > 0 && !item.showPerks && (
                 <span
                   className="px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-600 cursor-pointer hover:bg-red-200 transition"
-                  onClick={() => setShowAllPerks(true)} 
+                  onClick={() => updatePerksStatus(item.key)} 
                 >
                   +{remainingPerksCount} more 
                 </span>
               )}
 
-              {showAllPerks && remainingPerksCount > 0 && (
+              {item.showPerks && remainingPerksCount > 0 && (
                 <span
                   className="px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-700 cursor-pointer hover:bg-red-300 transition"
-                  onClick={() => setShowAllPerks(false)} 
+                  onClick={() => updatePerksStatus(item.key)} 
                 >
                   Show Less ^
                 </span>
@@ -303,7 +304,7 @@ export default function RoomCard() {
   return (
     <div className="max-w-5xl mx-auto px-4">
       <h2 className="text-2xl text-black font-bold mb-4">Room types & Pricing</h2>
-      {hotelsData.map(eachItem => hotelComponent(eachItem))}
+      {allHotelsData.map(eachItem => hotelComponent(eachItem))}
     </div>
   )
 }
